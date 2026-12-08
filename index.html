@@ -189,8 +189,8 @@ $('menuBtn').onclick = () => { const o = $('aside').classList.toggle('open'); $(
 
 renderSite(); route();
 Promise.all([
-  fetch('site.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-  fetch('data.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {series: []}).catch(() => ({series: []}))
+  fetch('site.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  fetch('data.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : {series: []}).catch(() => ({series: []}))
 ]).then(([s, d]) => { site = {...site, ...s}; series = d.series || []; loaded = true; renderSite(); route(); });
 }
 </script>
