@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKY</title>
+<meta name="description" content="SKY 사진 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#1a1a1a,#ededed);--mute:light-dark(#9a9a9a,#8a8a8a);--soft:light-dark(#bdbdbd,#5a5a5a);--line:light-dark(#ececec,#262626);--tile:light-dark(#f2f2f2,#1c1c1c);--btn:light-dark(#1a1a1a,#ededed);--btnink:light-dark(#fff,#111);--ratio:4/5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Serif KR",Georgia,serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* intro */
+#intro{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 16px;overflow:hidden}
+#introBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.16}
+.intro-in{position:relative;display:grid;justify-items:center;gap:10px}
+.name{font:800 clamp(44px,8vw,72px)/1.05 Manrope,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+#tagline{color:var(--mute);font-size:14px;white-space:pre-line;line-height:2.1;margin:0 0 22px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:150px;padding:0 26px;border-radius:999px;background:var(--btn);color:var(--btnink);font:600 14px Manrope,sans-serif}
+.pill:hover{opacity:.85}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid var(--soft)}
+.icons{display:flex;gap:6px;margin-top:18px}
+.icons a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.icons a:hover{background:var(--tile)}
+.icons svg{width:18px;height:18px}
+
+/* layout */
+#site{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100svh}
+aside{position:sticky;top:0;height:100svh;overflow:auto;padding:44px 24px 32px 40px}
+.brand{font:400 22px "Noto Serif KR",serif;color:var(--mute);display:block;margin-bottom:28px}
+.brand:hover{color:var(--ink)}
+.navh{font:600 11px Manrope,sans-serif;color:var(--mute);margin:22px 0 8px;letter-spacing:.04em}
+#navList{list-style:none;margin:0;padding:0}
+#navList a,.navlink{display:block;padding:3px 0;font-size:13px;color:var(--soft);line-height:1.5}
+#navList a:hover,.navlink:hover,#navList a.on,.navlink.on{color:var(--ink)}
+.topbar{display:none}
+main{padding:44px max(4vw,16px) 64px 8px}
+@media(max-width:860px){
+  #site{display:block}
+  .topbar{display:flex;position:sticky;top:0;z-index:10;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .topbar .brand{margin:0;font-size:19px}
+  .topbar button{min-height:44px;border:0;background:transparent;font:600 13px Manrope,sans-serif}
+  aside{position:static;height:auto;padding:8px 16px 18px;border-bottom:1px solid var(--line);display:none}
+  aside.open{display:block}
+  aside>.brand{display:none}
+  main{padding:24px 16px 56px}
+}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 10px}
+.card img,.card .ph{display:block;width:100%;aspect-ratio:var(--ratio);object-fit:cover;background:var(--tile)}
+.card .ph{display:grid;place-items:center;color:var(--mute);font-size:13px}
+.card:hover img{opacity:.88}
+.card p{margin:8px 0 0;font-size:13px;line-height:1.4}
+.card small{display:block;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.empty{padding:80px 16px;text-align:center;color:var(--mute);font-size:14px;border:1px dashed var(--line);grid-column:1/-1}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr;gap:28px}}
+
+/* one series */
+.s-head{text-align:center;margin:6px 0 28px}
+.s-head h2{font:800 clamp(20px,2.6vw,26px)/1.2 Manrope,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.s-head .date{font-size:12px;color:var(--mute);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.s-head .note{max-width:56ch;margin:14px auto 0;color:var(--mute);font-size:14px;white-space:pre-line}
+.stack{display:grid;gap:10px;justify-items:center}
+.stack img{display:block;max-width:100%;height:auto;max-height:92svh;width:auto;background:var(--tile)}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:40px;font-size:13px;color:var(--mute)}
+.pager a:hover{color:var(--ink)}
+
+/* contact */
+#vContact{max-width:520px;padding-top:8px}
+#vContact h2{font:800 26px/1.2 Manrope,sans-serif;margin:0 0 18px}
+#vContact p{color:var(--mute);white-space:pre-line;margin:0 0 22px}
+.clist{display:grid;gap:4px;font-size:14px}
+.clist a,.clist span{display:flex;gap:14px;min-height:40px;align-items:center}
+.clist b{font:600 12px Manrope,sans-serif;color:var(--mute);width:72px}
+.clist a:hover{text-decoration:underline}
+footer{margin-top:64px;font-size:11px;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <img id="introBg" alt="" hidden>
+  <div class="intro-in">
+    <h1 class="name" id="introName">SKY</h1>
+    <p id="tagline"></p>
+    <a class="pill" href="#series">Series</a>
+    <a class="pill ghost" href="#contact">Contact</a>
+    <div class="icons" id="icons"></div>
+  </div>
+</section>
+
+<div id="site" hidden>
+  <div class="topbar"><a class="brand" href="#" id="topName">SKY</a><button id="menuBtn" aria-expanded="false">메뉴</button></div>
+  <aside id="aside">
+    <a class="brand" href="#" id="sideName">SKY</a>
+    <a class="navlink" href="#series" id="allLink">전체 보기</a>
+    <p class="navh">SERIES</p>
+    <ul id="navList"></ul>
+    <p class="navh">INFO</p>
+    <a class="navlink" href="#contact" id="contactLink">Contact</a>
+  </aside>
+  <main>
+    <section id="vSeries"><div class="grid" id="grid"></div></section>
+    <section id="vOne" hidden>
+      <div class="s-head"><h2 id="sTitle"></h2><p class="date" id="sDate"></p><p class="note" id="sNote"></p></div>
+      <div class="stack" id="stack"></div>
+      <nav class="pager" id="pager"></nav>
+    </section>
+    <section id="vContact" hidden>
+      <h2>Contact</h2>
+      <p id="about"></p>
+      <div class="clist" id="clist"></div>
+    </section>
+    <footer id="foot"></footer>
+  </main>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? `${m[1]}. ${+m[2]}. ${+m[3]}.` : ''; };
+const year = s => (s || '').slice(0, 4);
+let series = [], site = {name:'SKY', tagline:'', about:'', instagram:'', email:''}, loaded = false;
+
+function renderSite() {
+  const n = site.name || 'SKY';
+  for (const id of ['introName','sideName','topName']) $(id).textContent = n;
+  $('tagline').textContent = site.tagline || '';
+  $('about').textContent = site.about || '';
+  $('foot').textContent = `© ${new Date().getFullYear()} ${n}. All photographs by ${n}.`;
+  if (site.coverRatio && /^\d+\/\d+$/.test(site.coverRatio)) document.documentElement.style.setProperty('--ratio', site.coverRatio);
+  const ig = (site.instagram || '').replace(/^@/, '').trim(), em = (site.email || '').trim();
+  const igIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+  const mailIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+  const igUrl = `https://www.instagram.com/${encodeURIComponent(ig)}/`;
+  $('icons').innerHTML = (ig ? `<a href="${igUrl}" target="_blank" rel="noopener" aria-label="Instagram">${igIcon}</a>` : '') + (em ? `<a href="mailto:${esc(em)}" aria-label="Email">${mailIcon}</a>` : '');
+  $('clist').innerHTML = (ig ? `<a href="${igUrl}" target="_blank" rel="noopener"><b>Instagram</b>@${esc(ig)}</a>` : '') + (em ? `<a href="mailto:${esc(em)}"><b>Email</b>${esc(em)}</a>` : '');
+  document.title = n;
+}
+function renderNav() {
+  const h = location.hash;
+  $('navList').innerHTML = series.map(s => `<li><a href="#s-${esc(s.id)}" class="${h === '#s-' + s.id ? 'on' : ''}">${esc(s.title)}(${esc(year(s.date))})</a></li>`).join('') ||
+    `<li style="font-size:13px;color:var(--soft)">${loaded ? '준비 중' : '…'}</li>`;
+  $('allLink').classList.toggle('on', h === '#series');
+  $('contactLink').classList.toggle('on', h === '#contact');
+}
+function renderGrid() {
+  if (!loaded) { $('grid').innerHTML = ''; return; }
+  $('grid').innerHTML = series.length ? series.map(s => `<a class="card" href="#s-${esc(s.id)}">${s.cover ? `<img src="${esc(s.cover.src)}" alt="${esc(s.title)}" loading="lazy">` : '<div class="ph">준비 중</div>'}<p>${esc(s.title)}(${esc(year(s.date))})</p><small>${esc(fmtDate(s.date))}</small></a>`).join('')
+    : '<div class="empty">곧 사진이 올라옵니다.</div>';
+}
+function renderOne(id) {
+  const i = series.findIndex(s => s.id === id), s = series[i];
+  if (!s) { $('sTitle').textContent = loaded ? '찾을 수 없는 페이지예요' : ''; $('sDate').textContent = ''; $('sNote').textContent = ''; $('stack').innerHTML = ''; $('pager').innerHTML = ''; return; }
+  $('sTitle').textContent = `${s.title}(${year(s.date)})`;
+  $('sDate').textContent = fmtDate(s.date);
+  $('sNote').textContent = s.note || '';
+  $('stack').innerHTML = s.photos.map((p, k) => `<img src="${esc(p.src)}" width="${+p.w}" height="${+p.h}" alt="${esc(s.title)} ${k + 1}" loading="${k < 2 ? 'eager' : 'lazy'}">`).join('');
+  const newer = series[i - 1], older = series[i + 1];
+  $('pager').innerHTML = `<span>${older ? `<a href="#s-${esc(older.id)}">← ${esc(older.title)}</a>` : ''}</span><span>${newer ? `<a href="#s-${esc(newer.id)}">${esc(newer.title)} →</a>` : ''}</span>`;
+  document.title = `${s.title} — ${site.name || 'SKY'}`;
+}
+function route() {
+  const h = location.hash, intro = !h || h === '#';
+  $('intro').hidden = !intro; $('site').hidden = intro;
+  const one = h.startsWith('#s-');
+  $('vContact').hidden = h !== '#contact';
+  $('vOne').hidden = !one;
+  $('vSeries').hidden = one || h === '#contact';
+  if (one) renderOne(h.slice(3)); else document.title = site.name || 'SKY';
+  renderNav(); renderGrid();
+  $('aside').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false');
+  const bg = series.find(s => s.cover);
+  if (bg) { $('introBg').src = bg.cover.src; $('introBg').hidden = false; }
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+$('menuBtn').onclick = () => { const o = $('aside').classList.toggle('open'); $('menuBtn').setAttribute('aria-expanded', o); };
+
+renderSite(); route();
+Promise.all([
+  fetch('site.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  fetch('data.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {series: []}).catch(() => ({series: []}))
+]).then(([s, d]) => { site = {...site, ...s}; series = d.series || []; loaded = true; renderSite(); route(); });
+}
+</script>
+</body>
+</html>
