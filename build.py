@@ -50,6 +50,10 @@ def main():
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, OUT / f)
     (OUT / ".nojekyll").write_text("")
+    # 사진과 별개인 독립 페이지 폴더 (예: japanese/) 그대로 복사
+    for d in ["japanese"]:
+        if (ROOT / d).is_dir():
+            shutil.copytree(ROOT / d, OUT / d)
 
     series = []
     folders = sorted([p for p in SRC.iterdir() if p.is_dir()], key=lambda p: p.name) if SRC.exists() else []
