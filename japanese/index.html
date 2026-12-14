@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일본어 첫걸음</title>
+<meta name="claude:search" content="완전 초보를 위한 일본어 학습 사이트. 히라가나, 가타카나, 기초 단어, 여행 회화 문장, 기초 한자를 순서대로 배우고, 글자나 문장을 누르면 일본어 발음을 들을 수 있다. 보고 고르기·듣고 고르기 퀴즈와 오답노트, 단계별 진도 표시가 있다. 빨간 띠 헤더의 단어장·플래시카드형 학습 앱.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdfb,#141216);--ink:light-dark(#1d1a1f,#f2ede8);--mut:light-dark(#6d6670,#a8a1ab);--red:light-dark(#d9352a,#ff5a48);--pk:light-dark(#fde8e3,#2f1d1d);--card:light-dark(#fff,#1f1c21);--ln:light-dark(#ece3de,#36303a);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.jp,.kn{font-family:"Zen Maru Gothic","Hiragino Sans","Noto Sans JP",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;padding:22px 0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:clamp(32px,7vw,46px);line-height:1.05;font-weight:800}
+header p{margin:8px 0 0;opacity:.92}
+.big{font:700 clamp(72px,18vw,120px)/1 "Zen Maru Gothic",sans-serif;opacity:.95}
+#steps{display:flex;gap:8px;margin-top:18px;padding-bottom:4px;scroll-snap-type:x mandatory}
+.step{flex:1 0 132px;scroll-snap-align:start;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;text-align:left;background:rgba(255,255,255,.14);border:2px solid transparent;border-radius:14px;padding:10px 12px;color:#fff;min-height:44px}
+.step.on{background:#fff;color:#1d1a1f}
+.step .no{grid-row:span 2;font-weight:800;font-size:22px}
+.step .nm{font-weight:700}
+.step .ct{font-size:13px;opacity:.85}
+.step .pb{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;margin-top:6px}
+.step.on .pb{background:#f3d3cd}
+.step .pb i{display:block;height:100%;background:#fff}
+.step.on .pb i{background:#d9352a}
+#rec{margin:12px 0 0;font-size:14px}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>일본어 첫걸음</h1><p>히라가나부터 여행 회화까지, 순서대로 하나씩.</p></div>
+   <div class="big" aria-hidden="true">あ</div>
+  </div>
+  <nav id="steps" class="scroll" aria-label="학습 단계"></nav>
+  <p id="rec"></p>
+ </div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 10px}
+#tabs{display:flex;background:var(--pk);border-radius:12px;padding:4px}
+#tabs button{border:0;background:none;padding:10px 16px;border-radius:9px;font-weight:600;min-height:44px}
+#tabs button.on{background:var(--card);color:var(--red);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sw{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.sw input{width:20px;height:20px;accent-color:var(--red)}
+#nov{background:var(--pk);padding:10px 14px;border-radius:10px;font-size:14px}
+</style>
+<main class="wrap">
+ <div class="bar">
+  <div id="tabs" role="tablist">
+   <button data-t="learn" class="on">배우기</button>
+   <button data-t="quiz">퀴즈</button>
+   <button data-t="wrong">오답노트</button>
+  </div>
+  <label class="sw"><input type="checkbox" id="slow"> 천천히 읽기</label>
+ </div>
+ <p id="nov" hidden>이 브라우저에서는 일본어 음성이 지원되지 않아요. 휴대폰의 Chrome이나 Safari에서 열어 보세요.</p>
+
+<style>
+.hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin:8px 0 14px}
+h2{margin:0;font-size:28px;line-height:1.1}
+.hd p{margin:4px 0 0;color:var(--mut)}
+.btn{border:2px solid var(--red);background:var(--card);color:var(--red);border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn.f{background:var(--red);color:#fff}
+.note{color:var(--mut);font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.kc{position:relative;border:1px solid var(--ln);background:var(--card);border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:80px}
+.kc .jp{font-size:clamp(28px,7vw,40px);line-height:1.1}
+.kc .rd{font-size:13px;color:var(--mut)}
+.ok::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.sub{margin:22px 0 10px;font-size:18px}
+.list{display:grid;gap:8px}
+.wi{position:relative;text-align:left;border:1px solid var(--ln);background:var(--card);border-radius:14px;padding:12px 16px;display:grid;gap:2px}
+.wi .kn{font-size:13px;color:var(--mut)}
+.wi .jp{font-size:24px;line-height:1.3}
+.wi .rd b{color:var(--red);margin-right:8px}
+.wi .tip{font-size:14px;color:var(--mut);border-top:1px dashed var(--ln);padding-top:6px;margin-top:4px}
+.hide .rd,.hide .kn{visibility:hidden}
+.hide .show .rd,.hide .show .kn{visibility:visible}
+.kc:active,.wi:active{transform:scale(.98)}
+</style>
+ <section id="view" aria-live="polite"></section>
+
+<style>
+.choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.mode{text-align:left;border:2px solid var(--ln);background:var(--card);border-radius:16px;padding:18px}
+.mode b{display:block;font-size:20px;margin-bottom:4px}
+.mode span{color:var(--mut);font-size:15px}
+.qn{color:var(--mut);font-weight:600;margin-bottom:8px}
+.qb{height:6px;background:var(--pk);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.qb i{display:block;height:100%;background:var(--red)}
+.prompt{background:var(--pk);border-radius:18px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;margin-bottom:14px}
+.prompt .jp{font-size:clamp(34px,9vw,64px);line-height:1.25}
+.spk{border:0;background:var(--red);color:#fff;border-radius:50%;width:84px;height:84px;display:grid;place-items:center}
+.spk.s{width:44px;height:44px;margin-top:10px;background:var(--card);color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.op{border:2px solid var(--ln);background:var(--card);border-radius:14px;padding:14px 10px;min-height:64px;font-weight:600;font-size:17px}
+.op.jp{font-size:32px;font-weight:500}
+.op.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.op.x{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card))}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;border:1px solid var(--ln);background:var(--card)}
+.fb .t{font-weight:800;font-size:18px}
+.fb .t.g{color:var(--ok)}.fb .t.b{color:var(--red)}
+.fb .jp{font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.score{font-size:56px;font-weight:800;color:var(--red);line-height:1}
+footer{margin:40px auto 30px;color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer button{border:1px solid var(--ln);background:none;border-radius:10px;padding:8px 12px;min-height:44px;color:var(--mut)}
+</style>
+ <footer>
+  <span>글자·단어를 누르면 발음이 나와요. 진도는 이 기기의 브라우저에 저장돼요.</span>
+  <button id="reset">기록 초기화</button>
+ </footer>
+</main>
+
+<script>
+{
+const KH="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ";
+const KK="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ";
+const ROM="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po".split(' ');
+const KO="아 이 우 에 오 카 키 쿠 케 코 사 시 스 세 소 타 치 츠 테 토 나 니 누 네 노 하 히 후 헤 호 마 미 무 메 모 야 유 요 라 리 루 레 로 와 오 응 가 기 구 게 고 자 지 즈 제 조 다 지 즈 데 도 바 비 부 베 보 파 피 푸 페 포".split(' ');
+const parse=s=>s.trim().split('\n').map(l=>{const[j,r,ko,m,t]=l.split('|');return{j,r,ko,m,t}});
+const S=[
+ {id:'h',name:'히라가나',sub:'일본어의 기본 글자예요. 먼저 이것부터!',kana:1},
+ {id:'k',name:'가타카나',sub:'외래어·메뉴·간판에 많이 쓰는 글자예요.',kana:1},
+ {id:'w',name:'기초 단어',sub:'여행에서 바로 쓰는 단어들이에요.'},
+ {id:'s',name:'회화 문장',sub:'통째로 외우면 여행에서 바로 써먹어요. 아래 회색 줄이 문장 패턴이에요.'},
+ {id:'c',name:'기초 한자',sub:'숫자와 표지판에 자주 나오는 한자예요.'}];
+const D={
+h:[...KH].map((c,i)=>({j:c,ko:KO[i],m:ROM[i]})),
+k:[...KK].map((c,i)=>({j:c,ko:KO[i],m:ROM[i]})),
+w:parse(`すみません||스미마셍|저기요 / 죄송합니다
+ありがとう||아리가토-|고마워요
+はい||하이|네
+いいえ||이-에|아니요
+水|みず|미즈|물
+お茶|おちゃ|오챠|차
+ご飯|ごはん|고항|밥
+駅|えき|에키|역
+トイレ||토이레|화장실
+ホテル||호테루|호텔
+空港|くうこう|쿠-코-|공항
+電車|でんしゃ|덴샤|전철
+切符|きっぷ|킵푸|표
+いくら||이쿠라|얼마
+これ||코레|이것
+それ||소레|그것
+どこ||도코|어디
+右|みぎ|미기|오른쪽
+左|ひだり|히다리|왼쪽
+まっすぐ||맛스구|똑바로
+おいしい||오이시-|맛있다
+高い|たかい|타카이|비싸다 / 높다
+安い|やすい|야스이|싸다
+メニュー||메뉴-|메뉴
+お会計|おかいけい|오카이케-|계산
+コンビニ||콤비니|편의점
+今日|きょう|쿄-|오늘
+明日|あした|아시타|내일
+今|いま|이마|지금
+一人|ひとり|히토리|한 명
+二人|ふたり|후타리|두 명
+予約|よやく|요야쿠|예약
+現金|げんきん|겡킹|현금
+カード||카-도|카드
+袋|ふくろ|후쿠로|봉투
+店|みせ|미세|가게
+地図|ちず|치즈|지도
+韓国|かんこく|캉코쿠|한국`),
+s:parse(`こんにちは||곤니치와|안녕하세요 (낮 인사)|문장 끝의 は는 '와'로 읽어요
+おはようございます||오하요- 고자이마스|안녕하세요 (아침 인사)
+こんばんは||곰방와|안녕하세요 (저녁 인사)
+ありがとうございます||아리가토- 고자이마스|감사합니다
+すみません、これください。||스미마셍, 코레 쿠다사이|저기요, 이거 주세요|〜ください = ~ 주세요
+お水をください。|おみずをください|오미즈오 쿠다사이|물 주세요|〜をください = ~을/를 주세요 (を는 '오')
+メニューをください。||메뉴-오 쿠다사이|메뉴판 주세요
+いくらですか。||이쿠라 데스카|얼마예요?|〜ですか = ~예요? (か를 붙이면 질문)
+トイレはどこですか。||토이레와 도코 데스카|화장실은 어디예요?|〜はどこですか = ~은/는 어디예요?
+駅はどこですか。|えきはどこですか|에키와 도코 데스카|역은 어디예요?
+これは何ですか。|これはなんですか|코레와 난데스카|이건 뭐예요?
+おすすめは何ですか。|おすすめはなんですか|오스스메와 난데스카|추천 메뉴는 뭐예요?
+二人です。|ふたりです|후타리데스|두 명이에요|〜です = ~예요/입니다
+お会計お願いします。|おかいけいおねがいします|오카이케- 오네가이시마스|계산 부탁해요|〜お願いします = ~ 부탁해요
+チェックインお願いします。||첵쿠인 오네가이시마스|체크인 부탁해요
+カードは使えますか。|カードはつかえますか|카-도와 츠카에마스카|카드 쓸 수 있어요?
+予約しています。|よやくしています|요야쿠 시테 이마스|예약했어요
+新宿まで行きたいです。|しんじゅくまでいきたいです|신주쿠마데 이키타이데스|신주쿠까지 가고 싶어요|〜まで = ~까지 · 〜たいです = ~하고 싶어요
+写真を撮ってもいいですか。|しゃしんをとってもいいですか|샤싱오 톳테모 이-데스카|사진 찍어도 돼요?|〜てもいいですか = ~해도 돼요?
+日本語がわかりません。|にほんごがわかりません|니혼고가 와카리마셍|일본어를 몰라요|〜ません = ~하지 않아요 (부정)
+もう一度お願いします。|もういちどおねがいします|모- 이치도 오네가이시마스|한 번 더 말해 주세요
+ゆっくり話してください。|ゆっくりはなしてください|육쿠리 하나시테 쿠다사이|천천히 말해 주세요|〜てください = ~해 주세요
+袋はいりません。|ふくろはいりません|후쿠로와 이리마셍|봉투는 필요 없어요
+大丈夫です。|だいじょうぶです|다이죠-부데스|괜찮아요
+おいしいです。||오이시-데스|맛있어요
+韓国から来ました。|かんこくからきました|캉코쿠카라 키마시타|한국에서 왔어요|〜から = ~에서(부터)
+いただきます。||이타다키마스|잘 먹겠습니다
+ごちそうさまでした。||고치소-사마데시타|잘 먹었습니다`),
+c:parse(`一|いち|이치|1
+二|に|니|2
+三|さん|상|3
+四|よん|욘|4|し(시)로도 읽어요
+五|ご|고|5
+六|ろく|로쿠|6
+七|なな|나나|7|しち(시치)로도 읽어요
+八|はち|하치|8
+九|きゅう|큐-|9
+十|じゅう|쥬-|10
+百|ひゃく|햐쿠|100
+千|せん|셍|1,000
+円|えん|엥|엔 (일본 돈)|가격표에 1,000円처럼 써요
+日|にち|니치|날, 해|日本(にほん) = 일본
+月|つき|츠키|달, 월
+人|ひと|히토|사람
+大きい|おおきい|오-키-|크다
+小さい|ちいさい|치-사이|작다
+口|くち|쿠치|입, 출입구
+入口|いりぐち|이리구치|입구|역·건물 표지판에 자주 나와요
+出口|でぐち|데구치|출구|역·건물 표지판에 자주 나와요
+東|ひがし|히가시|동쪽|東口 = 동쪽 출구
+西|にし|니시|서쪽
+南|みなみ|미나미|남쪽
+北|きた|키타|북쪽
+男|おとこ|오토코|남자|화장실 표시에 나와요
+女|おんな|온나|여자|화장실 표시에 나와요
+山|やま|야마|산
+川|かわ|카와|강`)};
+
+let st={m:{},w:{},cur:0};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('jp-study-1'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('jp-study-1',JSON.stringify(st))}catch(e){}};
+const M=id=>st.m[id]||(st.m[id]=[]),W=id=>st.w[id]||(st.w[id]=[]);
+let cur=Math.min(st.cur|0,4),tab='learn',quiz=null,hide=false,slow=false;
+
+// 음성
+let jv=null;const hasTTS='speechSynthesis' in window;
+const loadV=()=>{if(!hasTTS)return;const v=speechSynthesis.getVoices();jv=v.find(x=>/ja[-_]JP/i.test(x.lang))||v.find(x=>/^ja/i.test(x.lang))||null};
+if(hasTTS){loadV();speechSynthesis.onvoiceschanged=loadV}else document.getElementById('nov').hidden=false;
+const say=it=>{if(!hasTTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(it.r||it.j);u.lang='ja-JP';if(jv)u.voice=jv;u.rate=slow?.65:.95;speechSynthesis.speak(u)}catch(e){}};
+const SPK='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+const $=id=>document.getElementById(id);
+const steps=$('steps'),view=$('view');
+const pct=i=>M(S[i].id).length/D[S[i].id].length;
+
+function renderSteps(){
+ steps.innerHTML=S.map((s,i)=>{const n=D[s.id].length,d=M(s.id).length;return `<button class="step${i==cur?' on':''}" data-i="${i}"><span class="no">${i+1}</span><span class="nm">${s.name}</span><span class="ct">${d} / ${n} 익힘</span><span class="pb"><i style="width:${d/n*100}%"></i></span></button>`}).join('');
+ const nx=S.findIndex((s,i)=>pct(i)<.8);
+ $('rec').textContent=nx<0?'모든 단계를 80% 이상 익혔어요. 오답노트로 복습해 보세요!':`추천: ${nx+1}단계 ${S[nx].name}를 퀴즈로 80% 이상 맞히면 다음 단계로 넘어가세요.`;
+}
+
+function learn(){
+ const s=S[cur],it=D[s.id],m=M(s.id);
+ let h=`<div class="hd"><div><h2>${cur+1}. ${s.name}</h2><p>${s.sub}</p></div><button class="btn" id="hideB">${hide?'발음 보이기':'발음 가리기'}</button></div>
+ <p class="note">${hide?'가린 상태예요. 소리 내어 읽어본 뒤 눌러서 정답과 발음을 확인하세요.':'누르면 일본어 발음이 나와요. 초록 점은 퀴즈로 익힌 항목이에요.'}</p><div class="${hide?'hide':''}">`;
+ if(s.kana){
+  const cell=i=>i<0?'<span></span>':`<button class="kc${m.includes(i)?' ok':''}" data-x="${i}"><span class="jp">${it[i].j}</span><span class="rd">${it[i].ko} · ${it[i].m}</span></button>`;
+  const base=[...Array(35).keys(),35,-1,36,-1,37,38,39,40,41,42,43,-1,-1,-1,44,45,-1,-1,-1,-1];
+  h+=`<div class="grid">${base.map(cell).join('')}</div><h3 class="sub">탁음 · 반탁음 <small style="color:var(--mut);font-weight:400">(점 두 개 ゛, 동그라미 ゜가 붙은 글자)</small></h3><div class="grid">${[...Array(25).keys()].map(i=>cell(i+46)).join('')}</div>`;
+ }else{
+  h+=`<div class="list">${it.map((w,i)=>`<button class="wi${m.includes(i)?' ok':''}" data-x="${i}">${w.r?`<span class="kn">${w.r}</span>`:''}<span class="jp">${w.j}</span><span class="rd"><b>${w.ko}</b>${w.m}</span>${w.t?`<span class="tip rd">${w.t}</span>`:''}</button>`).join('')}</div>`;
+ }
+ view.innerHTML=h+'</div>';
+}
+
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const label=(s,it,mode)=>s.kana?(mode=='listen'?it.j:`${it.ko} (${it.m})`):it.m;
+
+function startQuiz(mode,onlyWrong){
+ const s=S[cur],it=D[s.id],m=M(s.id),w=W(s.id);
+ let pool=onlyWrong?[...w]:it.map((_,i)=>i);
+ if(!pool.length)return;
+ pool=shuf(pool).sort((a,b)=>(w.includes(b)-w.includes(a))||(m.includes(a)-m.includes(b))).slice(0,10);
+ shuf(pool);
+ const qs=pool.map(i=>{const L=label(s,it[i],mode),seen=new Set([L]),o=[i];for(const j of shuf(it.map((_,k)=>k))){if(o.length>3)break;const l=label(s,it[j],mode);if(!seen.has(l)){seen.add(l);o.push(j)}}return{i,o:shuf(o)}});
+ quiz={mode,qs,k:0,right:0,ans:null,onlyWrong};render();
+}
+
+function quizView(){
+ const s=S[cur],it=D[s.id];
+ if(!quiz){
+  const wn=W(s.id).length;
+  view.innerHTML=`<div class="hd"><div><h2>${cur+1}. ${s.name} 퀴즈</h2><p>10문제씩, 틀린 것과 아직 못 익힌 것부터 나와요.</p></div></div>
+  <div class="choose"><button class="mode" data-m="read"><b>보고 고르기</b><span>${s.kana?'글자를 보고 발음을 골라요':'일본어를 보고 뜻을 골라요'}</span></button>
+  <button class="mode" data-m="listen"><b>듣고 고르기</b><span>${s.kana?'발음을 듣고 글자를 골라요':'발음을 듣고 뜻을 골라요'}</span></button></div>
+  ${wn?`<div class="row"><button class="btn" data-m="read" data-w="1">이 단계 오답만 다시 풀기 (${wn}개)</button></div>`:''}`;
+  return;
+ }
+ const n=quiz.qs.length;
+ if(quiz.k>=n){
+  view.innerHTML=`<div class="hd"><div><h2>결과</h2><p>${s.name} · ${quiz.mode=='listen'?'듣고 고르기':'보고 고르기'}</p></div></div>
+  <div class="prompt"><div class="score">${quiz.right} / ${n}</div><p>${quiz.right==n?'완벽해요!':quiz.right>=n*.7?'잘하고 있어요. 틀린 건 오답노트에 모아뒀어요.':'틀린 건 오답노트에 모아뒀어요. 배우기에서 한 번 더 보고 와요.'}</p></div>
+  <div class="row"><button class="btn f" id="again">한 번 더</button><button class="btn" id="back">퀴즈 종류 고르기</button></div>`;
+  return;
+ }
+ const q=quiz.qs[quiz.k],x=it[q.i],a=quiz.ans;
+ const pr=quiz.mode=='listen'?`<button class="spk" id="play" aria-label="다시 듣기">${SPK}</button><p style="margin:10px 0 0;color:var(--mut)">눌러서 다시 듣기</p>`:`<div class="jp">${x.j}</div>${a!=null?`<button class="spk s" id="play" aria-label="발음 듣기">${SPK}</button>`:''}`;
+ view.innerHTML=`<div class="qn">${quiz.k+1} / ${n}</div><div class="qb"><i style="width:${quiz.k/n*100}%"></i></div>
+ <div class="prompt">${pr}</div>
+ <div class="opts">${q.o.map(j=>{let c='op';if(s.kana&&quiz.mode=='listen')c+=' jp';if(a!=null){if(j==q.i)c+=' r';else if(j==a)c+=' x'}return `<button class="${c}" data-o="${j}"${a!=null?' disabled':''}>${label(s,it[j],quiz.mode)}</button>`}).join('')}</div>
+ ${a!=null?`<div class="fb"><div class="t ${a==q.i?'g">정답!':'b">아쉬워요'}</div><div><span class="jp">${x.j}</span> ${x.r&&x.r!=x.j?`<span class="kn" style="color:var(--mut)">${x.r}</span>`:''}</div><div><b style="color:var(--red)">${x.ko}</b> · ${s.kana?x.m:x.m}</div>${x.t?`<div style="color:var(--mut);font-size:14px">${x.t}</div>`:''}<div class="row"><button class="btn f" id="next">${quiz.k+1<n?'다음 문제':'결과 보기'}</button></div></div>`:''}`;
+ if(quiz.mode=='listen'&&a==null)say(x);
+}
+
+function answer(j){
+ const s=S[cur],q=quiz.qs[quiz.k],m=M(s.id),w=W(s.id);
+ quiz.ans=j;
+ if(j==q.i){quiz.right++;if(!m.includes(q.i))m.push(q.i);const p=w.indexOf(q.i);if(p>=0)w.splice(p,1)}
+ else{if(!w.includes(q.i))w.push(q.i);const p=m.indexOf(q.i);if(p>=0)m.splice(p,1)}
+ save();say(D[s.id][q.i]);render();
+ const nb=$('next');if(nb)nb.focus({preventScroll:true});
+}
+
+function wrongView(){
+ let h=`<div class="hd"><div><h2>오답노트</h2><p>퀴즈에서 틀린 항목이 모여요. 다시 맞히면 자동으로 빠져요.</p></div></div>`,any=0;
+ S.forEach((s,si)=>{const w=W(s.id);if(!w.length)return;any=1;
+  h+=`<h3 class="sub">${si+1}. ${s.name} <small style="color:var(--mut);font-weight:400">${w.length}개</small></h3><div class="${s.kana?'grid':'list'}">${w.map(i=>{const x=D[s.id][i];return s.kana?`<button class="kc" data-s="${si}" data-x="${i}"><span class="jp">${x.j}</span><span class="rd">${x.ko} · ${x.m}</span></button>`:`<button class="wi" data-s="${si}" data-x="${i}">${x.r?`<span class="kn">${x.r}</span>`:''}<span class="jp">${x.j}</span><span class="rd"><b>${x.ko}</b>${x.m}</span>${x.t?`<span class="tip rd">${x.t}</span>`:''}</button>`}).join('')}</div><div class="row"><button class="btn" data-wq="${si}">${s.name} 오답 퀴즈</button></div>`});
+ view.innerHTML=any?h:h+'<div class="prompt"><p>아직 틀린 문제가 없어요.<br>퀴즈를 풀면 틀린 항목이 여기에 쌓여요.</p></div>';
+}
+
+function render(){
+ renderSteps();
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
+ tab=='learn'?learn():tab=='quiz'?quizView():wrongView();
+}
+
+steps.addEventListener('click',e=>{const b=e.target.closest('.step');if(!b)return;cur=+b.dataset.i;st.cur=cur;save();quiz=null;if(tab=='wrong')tab='learn';render();b.scrollIntoView({inline:'nearest',block:'nearest'})});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;quiz=null;render()});
+$('slow').addEventListener('change',e=>{slow=e.target.checked});
+view.addEventListener('click',e=>{
+ const t=e.target;let b;
+ if(t.closest('#hideB')){hide=!hide;render();return}
+ if(b=t.closest('[data-x]')){const si=b.dataset.s!=null?+b.dataset.s:cur;say(D[S[si].id][+b.dataset.x]);b.classList.toggle('show');return}
+ if(b=t.closest('[data-m]')){startQuiz(b.dataset.m,!!b.dataset.w);return}
+ if(b=t.closest('[data-o]')){if(quiz&&quiz.ans==null)answer(+b.dataset.o);return}
+ if(t.closest('#play')){say(D[S[cur].id][quiz.qs[quiz.k].i]);return}
+ if(t.closest('#next')){quiz.k++;quiz.ans=null;render();window.scrollTo({top:view.offsetTop-80});return}
+ if(t.closest('#again')){startQuiz(quiz.mode,quiz.onlyWrong&&W(S[cur].id).length>0);return}
+ if(t.closest('#back')){quiz=null;render();return}
+ if(b=t.closest('[data-wq]')){cur=+b.dataset.wq;st.cur=cur;save();tab='quiz';startQuiz('read',true);return}
+});
+let rs=0;$('reset').addEventListener('click',e=>{if(!rs){rs=1;e.target.textContent='한 번 더 누르면 모두 지워져요';setTimeout(()=>{rs=0;e.target.textContent='기록 초기화'},4000);return}st={m:{},w:{},cur:0};save();cur=0;quiz=null;rs=0;e.target.textContent='기록 초기화';render()});
+render();
+}
+</script>
+</body>
+</html>
